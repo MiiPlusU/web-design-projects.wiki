@@ -1,0 +1,92 @@
+Study Notes
+
+[Element creation](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#element-creation)
+document.createElement(tagName, [options]) - creates a new element of tag type tagName. [options] in this case means you can add some optional parameters to the function. Don’t worry about these at this point.
+const div = document.createElement("div");
+
+
+
+element.querySelector(selector) - returns a reference to the first match of selector.
+
+element.querySelectorAll(selectors) - returns a “NodeList” containing references to all of the matches of the selectors.
+
+document.createElement(tagName, [options]) - creates a new element of tag type tagName. [options] in this case means you can add some optional parameters to the function. Don’t worry about these at this point.
+
+
+[Append elements](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#append-elements)
+parentNode.appendChild(childNode) - appends childNode as the last child of parentNode.
+
+parentNode.insertBefore(newNode, referenceNode) - inserts newNode into parentNode before referenceNode.
+
+[Remove elements](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#remove-elements)
+parentNode.removeChild(child) - removes child from parentNode on the DOM and returns a reference to child.
+
+
+[Adding inline style](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#adding-inline-style)
+// adds the indicated style rule to the element in the div variable
+div.style.color = "blue";
+
+// adds several style rules
+div.style.cssText = "color: blue; background: white;";
+
+// adds several style rules
+div.setAttribute("style", "color: blue; background: white;");
+
+// creates a new div referenced in the variable 'div'
+const div = document.createElement("div");
+
+// dot notation with kebab case: doesn't work as it attempts to subtract color from div.style.background
+// equivalent to: div.style.background - color
+div.style.background-color;
+
+// dot notation with camelCase: works, accesses the div's background-color style
+div.style.backgroundColor;
+
+// bracket notation with kebab-case: also works
+div.style["background-color"];
+
+// bracket notation with camelCase: also works
+div.style["backgroundColor"];
+
+[Editing attributes](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#editing-attributes)
+// if id exists, update it to 'theDiv', else create an id with value "theDiv"
+div.setAttribute("id", "theDiv");
+
+// returns value of specified attribute, in this case "theDiv"
+div.getAttribute("id");
+
+// removes specified attribute
+div.removeAttribute("id");
+
+
+[Working with classes](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#working-with-classes)
+// adds class "new" to your new div
+div.classList.add("new");
+
+// removes "new" class from div
+div.classList.remove("new");
+
+// if div doesn't have class "active" then add it, or if it does, then remove it
+div.classList.toggle("active");
+**It is often standard (and cleaner) to toggle a CSS style rather than adding and removing inline CSS.**
+
+
+[Adding text content](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#adding-text-content)
+// creates a text node containing "Hello World!" and inserts it in div
+div.textContent = "Hello World!";
+
+
+[Adding HTML content](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#adding-html-content)
+// renders the HTML inside div
+div.innerHTML = "<span>Hello World!</span>";
+**Note that using textContent is preferred over innerHTML for adding text, as innerHTML should be used sparingly to avoid potential security risks. To understand the dangers of using innerHTML, watch this [video about preventing the most common cross-site scripting attack](https://youtube.com/watch?v=ns1LX6mEvyM).**
+
+
+**Your JavaScript, for the most part, is run whenever the JS file is run or when the script tag is encountered in the HTML. If you are including your JavaScript at the top of your file, many of these DOM manipulation methods will not work because the JS code is being run before the nodes are created in the DOM. The simplest way to fix this is to include your JavaScript at the bottom of your HTML file so that it gets run after the DOM nodes are parsed and created.**
+
+**Alternatively, you can link the JavaScript file in the <head> of your HTML document. Use the <script> tag with the src attribute containing the path to the JS file, and include the defer keyword to load the file after the HTML is parsed, as such:**
+
+<head>
+  <script src="js-file.js" defer></script>
+</head>
+

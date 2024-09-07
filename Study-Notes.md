@@ -1,5 +1,3 @@
-Study Notes
-
 [Element creation](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#element-creation)
 document.createElement(tagName, [options]) - creates a new element of tag type tagName. [options] in this case means you can add some optional parameters to the function. Don’t worry about these at this point.
 `const div = document.createElement("div");`

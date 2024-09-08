@@ -170,3 +170,5 @@ buttons.forEach((button) => {
 **To start with, you can get a list of all the stylesheets attached to a document using [Document.stylesheets](https://developer.mozilla.org/en-US/docs/Web/API/Document/styleSheets), which returns an array-like object with [CSSStyleSheet](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet) objects.**
 
 **Note: Notice how the JavaScript property versions of the CSS styles are written in [lower camel case](https://developer.mozilla.org/en-US/docs/Glossary/Camel_case) whereas the CSS versions are hyphenated ([kebab-case](https://developer.mozilla.org/en-US/docs/Glossary/Kebab_case)) (e.g. backgroundColor versus background-color). Make sure you don't get these mixed up, otherwise it won't work.**
+
+**At this point, we haven't really done anything useful! There is no point using JavaScript to create static content — you might as well just write it into your HTML and not use JavaScript. It is more complex than HTML, and creating your content with JavaScript also has other issues attached to it (such as not being readable by search engines).**

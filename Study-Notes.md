@@ -21,61 +21,61 @@ document.createElement(tagName, [options]) - creates a new element of tag type t
 
 
 `[Adding inline style](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#adding-inline-style)`
-`// adds the indicated style rule to the element in the div variable`
+// adds the indicated style rule to the element in the div variable
 `div.style.color = "blue";`
 
-`// adds several style rules`
+// adds several style rules
 `div.style.cssText = "color: blue; background: white;";`
 
-`// adds several style rules`
+// adds several style rules
 `div.setAttribute("style", "color: blue; background: white;");`
 
-`// creates a new div referenced in the variable 'div'`
+// creates a new div referenced in the variable 'div'
 `const div = document.createElement("div");`
 
-`// dot notation with kebab case: doesn't work as it attempts to subtract color from div.style.background`
-`// equivalent to: div.style.background - color`
+// dot notation with kebab case: doesn't work as it attempts to subtract color from div.style.background
+// equivalent to: div.style.background - color
 `div.style.background-color;`
 
-`// dot notation with camelCase: works, accesses the div's background-color style`
+// dot notation with camelCase: works, accesses the div's background-color style
 `div.style.backgroundColor;`
 
-`// bracket notation with kebab-case: also works`
+// bracket notation with kebab-case: also works
 `div.style["background-color"];`
 
-`// bracket notation with camelCase: also works`
+// bracket notation with camelCase: also works
 `div.style["backgroundColor"];`
 
 [Editing attributes](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#editing-attributes)
-`// if id exists, update it to 'theDiv', else create an id with value "theDiv"`
+// if id exists, update it to 'theDiv', else create an id with value "theDiv"
 `div.setAttribute("id", "theDiv");`
 
-`// returns value of specified attribute, in this case "theDiv"`
+// returns value of specified attribute, in this case "theDiv"
 `div.getAttribute("id");`
 
-`// removes specified attribute`
+// removes specified attribute
 `div.removeAttribute("id");`
 
 
 [Working with classes](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#working-with-classes)
-`// adds class "new" to your new div`
+// adds class "new" to your new div
 `div.classList.add("new");`
 
-`// removes "new" class from div`
+// removes "new" class from div
 `div.classList.remove("new");`
 
-`// if div doesn't have class "active" then add it, or if it does, then remove it`
+// if div doesn't have class "active" then add it, or if it does, then remove it
 `div.classList.toggle("active");`
 **It is often standard (and cleaner) to toggle a CSS style rather than adding and removing inline CSS.**
 
 
 [Adding text content](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#adding-text-content)
-`// creates a text node containing "Hello World!" and inserts it in div`
+// creates a text node containing "Hello World!" and inserts it in div
 `div.textContent = "Hello World!";`
 
 
 [Adding HTML content](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#adding-html-content)
-`// renders the HTML inside div`
+// renders the HTML inside div
 `div.innerHTML = "<span>Hello World!</span>";`
 **Note that using textContent is preferred over innerHTML for adding text, as innerHTML should be used sparingly to avoid potential security risks. To understand the dangers of using innerHTML, watch this [video about preventing the most common cross-site scripting attack](https://youtube.com/watch?v=ns1LX6mEvyM).**
 

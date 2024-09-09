@@ -129,12 +129,12 @@ Note that all three of these methods can be used with named functions like so:
 `}`
 <!-- the HTML file -->
 <!-- METHODS 2 & 3 -->
-<button id="btn">CLICK ME BABY</button>
+`<button id="btn">CLICK ME BABY</button>`
 // the JavaScript file
 // METHODS 2 & 3
-function alertFunction() {`
+`function alertFunction() {`
   `alert("YAY! YOU DID IT!");`
-`}
+`}`
 `const btn = document.querySelector("#btn");`
 
 // METHOD 2

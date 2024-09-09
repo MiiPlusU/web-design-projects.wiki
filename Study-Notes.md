@@ -102,20 +102,20 @@ This solution is less than ideal because we’re cluttering our HTML with JavaSc
 
 Method 2
 <!-- the HTML file -->
-<button id="btn">Click Me</button>
+`<button id="btn">Click Me</button>`
 // the JavaScript file
-const btn = document.querySelector("#btn");
-btn.onclick = () => alert("Hello World");
+`const btn = document.querySelector("#btn");`
+`btn.onclick = () => alert("Hello World");`
 This is a little better. We’ve moved the JS out of the HTML and into a JS file, but we still have the problem that a DOM element can only have one “onclick” property.
 
 Method 3
 <!-- the HTML file -->
-<button id="btn">Click Me Too</button>
+`<button id="btn">Click Me Too</button>`
 // the JavaScript file
-const btn = document.querySelector("#btn");
-btn.addEventListener("click", () => {
-  alert("Hello World");
-});
+`const btn = document.querySelector("#btn");`
+`btn.addEventListener("click", () => {`
+  `alert("Hello World");`
+`});`
 Now, we maintain separation of concerns, and we also allow multiple event listeners if the need arises. Method 3 is much more flexible and powerful, though it is a bit more complex to set up.
 
 Note that all three of these methods can be used with named functions like so:
@@ -124,47 +124,47 @@ Note that all three of these methods can be used with named functions like so:
 <button onclick="alertFunction()">CLICK ME BABY</button>
 // the JavaScript file
 // METHOD 1
-function alertFunction() {
-  alert("YAY! YOU DID IT!");
-}
+`function alertFunction() {`
+  `alert("YAY! YOU DID IT!");`
+`}`
 <!-- the HTML file -->
 <!-- METHODS 2 & 3 -->
 <button id="btn">CLICK ME BABY</button>
 // the JavaScript file
 // METHODS 2 & 3
-function alertFunction() {
-  alert("YAY! YOU DID IT!");
-}
-const btn = document.querySelector("#btn");
+function alertFunction() {`
+  `alert("YAY! YOU DID IT!");`
+`}
+`const btn = document.querySelector("#btn");`
 
 // METHOD 2
-btn.onclick = alertFunction;
+`btn.onclick = alertFunction;`
 
 // METHOD 3
-btn.addEventListener("click", alertFunction);
+`btn.addEventListener("click", alertFunction);`
 
-btn.addEventListener("click", function (e) {
-  console.log(e);
-});
+`btn.addEventListener("click", function (e) {``
+  ``console.log(e);``
+``});`
 **When we pass in alertFunction or function (e) {...} as an argument to addEventListener, we call this a callback. A callback is simply a function that is passed into another function as an argume**
 **The e parameter in that callback function contains an object that references the event itself. Within that object you have access to many useful properties and methods (functions that live inside an object) such as which mouse button or key was pressed, or information about the event’s target - the DOM node that was clicked.**
 
 [Attaching listeners to groups of nodes](https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events#attaching-listeners-to-groups-of-nodes)
-<div id="container">
-  <button id="1">Click Me</button>
-  <button id="2">Click Me</button>
-  <button id="3">Click Me</button>
-</div>
-// buttons is a node list. It looks and acts much like an array.
-const buttons = document.querySelectorAll("button");
+`<div id="container">`
+  `<button id="1">Click Me</button>`
+  `<button id="2">Click Me</button>`
+  `<button id="3">Click Me</button>`
+`</div>`
+`// buttons is a node list. It looks and acts much like an array.`
+`const buttons = document.querySelectorAll("button");`
 
-// we use the .forEach method to iterate through each button
-buttons.forEach((button) => {
-  // and for each one we add a 'click' listener
-  button.addEventListener("click", () => {
-    alert(button.id);
-  });
-});
+`// we use the .forEach method to iterate through each button`
+`buttons.forEach((button) => {`
+  `// and for each one we add a 'click' listener`
+  `button.addEventListener("click", () => {`
+    `alert(button.id);`
+  `});`
+`});`
 
 
 **To start with, you can get a list of all the stylesheets attached to a document using [Document.stylesheets](https://developer.mozilla.org/en-US/docs/Web/API/Document/styleSheets), which returns an array-like object with [CSSStyleSheet](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleSheet) objects.**

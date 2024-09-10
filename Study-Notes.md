@@ -203,6 +203,7 @@ named functions have a name
 ## Event flow
 * Event bubbling
 an event starts at the most specific element and then flows upward toward the least specific element (the document or even [window](https://www.javascripttutorial.net/javascript-bom/javascript-window/)).
+
 ![image](https://github.com/user-attachments/assets/a318d40b-beea-40e0-97de-3f442b811062)
 
 * Event capturing

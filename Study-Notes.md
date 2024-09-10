@@ -197,3 +197,12 @@ Alternatively, you can use an [arrow function](https://www.javascripttutorial.ne
 `});`
 apparently anonymous functions can be different from arrow functions
 named functions have a name
+
+
+
+## Event flow
+* Event bubbling
+an event starts at the most specific element and then flows upward toward the least specific element (the document or even [window](https://www.javascripttutorial.net/javascript-bom/javascript-window/)).
+https://www.javascripttutorial.net/wp-content/uploads/2020/02/JavaScript-event-bubbling.png
+
+* Event capturing

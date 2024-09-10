@@ -182,17 +182,18 @@ Note that all three of these methods can be used with named functions like so:
 
 A shorter way to register an event handler is to place all code in an [anonymous function](https://www.javascripttutorial.net/javascript-anonymous-functions/), like this:
 
-let btn = document.querySelector('#btn');
+`let btn = document.querySelector('#btn');`
 
-btn.addEventListener('click',function() {
-    alert('It was clicked!');
-});
+`btn.addEventListener('click',function() {`
+    `alert('It was clicked!');`
+`});`
 Code language: JavaScript (javascript)
 Alternatively, you can use an [arrow function](https://www.javascripttutorial.net/javascript-arrow-function/):
 
-let btn = document.querySelector('#btn');
+`let btn = document.querySelector('#btn');`
 
-btn.addEventListener('click',() => {
-    alert('It was clicked!');
-});
+`btn.addEventListener('click',() => {`
+    `alert('It was clicked!');`
+`});`
 apparently anonymous functions can be different from arrow functions
+named functions have a name

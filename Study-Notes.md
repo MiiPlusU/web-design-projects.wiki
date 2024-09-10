@@ -176,3 +176,6 @@ Note that all three of these methods can be used with named functions like so:
 **# is used to select element by id**
 **. is used to select element by class**
 **can also use bracket notation button[name="blah"]**
+
+
+**In JavaScript, there are situations where we refer to a function without parentheses (i.e., myFunction instead of myFunction()), typically when we want to pass the function itself as a value, rather than immediately invoking (executing) it.**

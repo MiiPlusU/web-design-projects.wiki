@@ -205,5 +205,63 @@ named functions have a name
 an event starts at the most specific element and then flows upward toward the least specific element (the document or even [window](https://www.javascripttutorial.net/javascript-bom/javascript-window/)).
 
 ![image](https://github.com/user-attachments/assets/a318d40b-beea-40e0-97de-3f442b811062)
+**Note that modern web browsers bubble the event up to the window object.**
 
 * Event capturing
+In the event-capturing model, an event starts at the least specific element and flows downward toward the most specific element.
+![image](https://github.com/user-attachments/assets/406aa062-d7eb-40fb-a9d2-ae3f95354295)
+
+## DOM Level 2 Event flow
+DOM level 2 events specify that event flow has three phases:
+* First, event capturing occurs, which provides the opportunity to intercept the event.
+* Then, the actual target receives the event.
+* Finally, event bubbling occurs, which allows a final response to the event.
+![image](https://github.com/user-attachments/assets/a334da9f-93a1-43f0-bf48-8758b1d8be15)
+**Note that the event object is only accessible inside the event handler. Once all the event handlers have been executed, the event object is automatically destroyed.**
+<html>
+<body>
+<!--StartFragment-->
+Property / Method | Description
+-- | --
+bubbles | true if the event bubbles
+cancelable | true if the default behavior of the event can be canceled
+currentTarget | the current element on which the event is firing
+defaultPrevented | return true if the preventDefault() has been called.
+detail | more information about the event
+eventPhase | 1 for capturing phase, 2 for target, 3 for bubbling
+preventDefault() | cancel the default behavior for the event. This method is only effective if the cancelable property is true
+stopPropagation() | cancel any further event capturing or bubbling. This method only can be used if the bubbles property is true.
+target | the target element of the event
+type | the type of event that was fired
+
+<!--EndFragment-->
+</body>
+</html>
+
+## preventDefault()
+example:
+`let link = document.querySelector('a');
+
+link.addEventListener('click',function(event) {
+    console.log('clicked');
+    event.preventDefault();
+});`
+**Note that the preventDefault() method does not stop the event from bubbling up the DOM. An event can be canceled when its cancelable property is true.**
+
+## stopPropagation()
+ex:
+`let btn = document.querySelector('#btn');
+
+btn.addEventListener('click', function(event) {
+    console.log('The button was clicked!');
+    event.stopPropagation();
+});
+
+document.body.addEventListener('click',function(event) {
+    console.log('The body was clicked!');
+});
+`
+explanation:
+Without the stopPropagation() method, you would see two messages on the Console window.
+However, the click event never reaches the body because the stopPropagation() was called on the click event handler of the button.
+Summary

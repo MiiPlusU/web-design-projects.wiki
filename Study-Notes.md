@@ -363,9 +363,9 @@ On the other hand, the clientX and clientY properties provide the horizontal and
         let track = document.querySelector('#track');
         track.addEventListener('mousemove', (e) => {
             let log = document.querySelector('#log');
-            log.innerText = `
+            log.innerText = 
             Screen X/Y: (${e.screenX}, ${e.screenY})
-            Client X/Y: (${e.clientX}, ${e.clientY})`
+            Client X/Y: (${e.clientX}, ${e.clientY})
         });
     </script>
 </body>

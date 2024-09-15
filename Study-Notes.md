@@ -371,3 +371,100 @@ On the other hand, the clientX and clientY properties provide the horizontal and
 </body>
 </html>`
 
+
+
+## Introduction to JavaScript keyboard events
+When you interact with the keyboard, the keyboard [events](https://www.javascripttutorial.net/javascript-dom/javascript-events/) are fired. There are three main keyboard events:
+
+* keydown – fires when you press a key on the keyboard and fires repeatedly while you’re holding down the key.
+* keyup – fires when you release a key on the keyboard.
+* keypress – fires when you press a character keyboard like a,b, or c, not the left arrow key, home, or end keyboard, … The keypress also fires repeatedly while you hold down the key on the keyboard.
+
+When you press a character key once on the keyboard, three keyboard events are fired in the following order:
+
+* keydown
+* keypress
+* keyup
+Both keydown and keypress events are fired before any change is made to the text box, whereas the keyup event fires after the changes have been made to the text box. If you hold down a character key, the keydown and keypress are fired repeatedly until you release the key.
+
+**When you press a non-character key, the keydown event is fired first followed by the keyup event. If you hold down the non-character key, the keydown is fired repeatedly until you release the key.**
+
+`let msg = document.getDocumentById('#message');
+
+msg.addEventListener("keydown", (event) => {
+    // handle keydown
+});
+
+msg.addEventListener("keypress", (event) => {
+    // handle keypress
+});
+
+msg.addEventListener("keyup", (event) => {
+    // handle keyup
+});`
+
+### The keyboard event properties
+The keyboard event has two important properties: key and code. The key property returns the character that has been pressed whereas the code property returns the physical key code.
+
+For example, if you press the z character key, the event.key returns z and event.code returns KeyZ.
+`<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Keyboard Events: Key/Code</title>
+</head>
+<body>
+    <input type="text" id="message">
+
+    <script>
+        let textBox = document.getElementById('message');
+        textBox.addEventListener('keydown', (event) => {
+            console.log(`key=${event.key},code=${event.code}`);
+
+        });
+    </script>
+</body>
+</html>`
+
+
+
+
+## Introduction to JavaScript Event Delegation
+
+**In JavaScript, if you have a large number of [event handlers](https://www.javascripttutorial.net/javascript-dom/handling-events-in-javascript/) on a page, these event handlers will directly impact the performance because of the following reasons:**
+
+**First, each event handler is a [function](https://www.javascripttutorial.net/javascript-function/) which is also an [object](https://www.javascripttutorial.net/javascript-objects/) that takes up memory. The more objects in the memory, the slower the performance.**
+**Second, it takes time to assign all the event handlers, which causes a delay in the interactivity of the page.**
+
+`let menu = document.querySelector('#menu');
+
+menu.addEventListener('click', (event) => {
+    let target = event.target;
+
+    switch(target.id) {
+        case 'home':
+            console.log('Home menu item was clicked');
+            break;
+        case 'dashboard':
+            console.log('Dashboard menu item was clicked');
+            break;
+        case 'report':
+            console.log('Report menu item was clicked');
+            break;
+    }
+});`
+
+How it works.
+
+When you click any <a> element inside the <ul> element with the id menu, the click event bubbles to the parent element which is the <ul> element. So instead of handling the click event of the individual <a> element, you can capture the click event at the parent element.
+In the click event listener, you can access the target property which references the element that dispatches the event. To get the id of the element that the event fires, you use the target.id property.
+Once having the id of the element that fires the click event, you can have the code that handles the event correspondingly.
+The way that we handle the too-many-event-handlers problem is called the event delegation.
+
+**The event delegation refers to the technique of using event bubbling to handle events at a higher level in the DOM than the element on which the event originated**
+
+## JavaScript event delegation benefits
+When it is possible, you can have a single event handler on the document that will handle all the events of a particular type. By doing this, you gain the following benefits:
+
+* Less memory usage, better performance.
+* Less time is required to set up event handlers on the page.
+* The document object is available immediately. As long as the element is rendered, it can start functioning correctly without delay. You don’t need to wait for the DOMContentLoaded or load events.

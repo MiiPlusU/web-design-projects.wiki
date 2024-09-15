@@ -265,3 +265,76 @@ explanation:
 Without the stopPropagation() method, you would see two messages on the Console window.
 However, the click event never reaches the body because the stopPropagation() was called on the click event handler of the button.
 Summary
+
+
+
+**JavaScript Page Load Events**
+
+[DOMContentLoaded](https://www.javascripttutorial.net/javascript-dom/javascript-domcontentloaded/) – the browser fully loaded HTML and completed building the DOM tree. However, it hasn’t loaded external resources like stylesheets and images. In this event, you can start selecting DOM nodes or initialize the interface.
+[load](https://www.javascripttutorial.net/javascript-dom/javascript-onload/) – the browser fully loaded the HTML and external resources like images and stylesheets.
+[beforeunload](https://www.javascripttutorial.net/javascript-dom/javascript-beforeunload-event/) – fires before the page and resources are unloaded. You can use this event to show a confirmation dialog to confirm if you want to leave the page. By doing this, you can prevent data loss in case the user is filling out a form and accidentally clicks a link that navigates to another page.
+[unload](https://www.javascripttutorial.net/javascript-dom/javascript-unload/) – fires when the page has completely unloaded. You can use this event to send the analytic data or to clean up resources.
+`document.addEventListener('DOMContentLoaded',() => {
+    // handle DOMContentLoaded event
+});
+
+document.addEventListener('load',() => {
+    // handle load event
+});
+
+document.addEventListener('beforeunload',() => {
+    // handle beforeunload event
+});
+
+document.addEventListener('unload',() => {
+    // handle unload event
+});
+`
+
+
+## **Introduction to JavaScript mouse events**
+Mouse events fire when you use the mouse to interact with the elements on the page. DOM Level 3 events define nine mouse events.
+
+### mousedown, mouseup, and click events
+When you click an element, there are no less than three mouse events fire in the following sequence:
+1. The mousedown fires when you press the mouse button on the element.
+2. The mouseup fires when you release the mouse button on the element.
+3. The click fires when one mousedown and one mouseup detected on the element.
+
+### dblclick event
+In practice, you rarely use the dblclick event. The dblclick event fires when you double-click over an element.
+It takes two click events to cause a dblclick event to fire. The dblclick event has four distinct events fired in the following order:
+![image](https://github.com/user-attachments/assets/04f683c1-53f9-40e4-aad1-8e0584c58bad)
+
+### mousemove
+The mousemove event fires repeatedly whenever you move the mouse cursor around an element. This mousemove event fires many times per second as the mouse is moved around, even if it is just by one pixel. This may lead to a performance issue if the event handler function is complex.
+
+To avoid the performance issue, it is a good practice to add mousemove event handler only when you need it and remove it as soon as it is no longer needed, like this:
+`element.onmousemove = mouseMoveEventHandler;
+// ...
+//  later, no longer use
+element.onmousemove = null;`
+
+### mouseover / mouseout
+The mouseover fires when the mouse cursor is outside of the element and then moves inside the boundaries of the element.
+The mouseout fires when the mouse cursor is over an element and then moves another element.
+
+### mouseenter / mouseleave
+The mouseenter fires when the mouse cursor is outside of an element and then moves inside the boundaries of the element.
+The mouseleave fires when the mouse cursor is over an element and then moves to the outside of the element’s boundaries.
+Both mouseenter and mouseleave does not bubble and does not fire when the mouse cursor moves over descendant elements.
+
+### Registering mouse event handlers
+let btn = document.querySelector('#btn');
+
+btn.addEventListener('click',(event) => {
+    console.log('clicked');
+});
+
+
+### Modifier keys
+When you click an element, you may press one or more modifier keys: Shift, Ctrl, Alt, and Meta.
+**Note the Meta key is the Windows key on Windows keyboards and the Command key on the Apple keyboard.**
+
+### Getting Screen Coordinates
+

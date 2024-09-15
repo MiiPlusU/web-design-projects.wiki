@@ -212,7 +212,7 @@ In the event-capturing model, an event starts at the least specific element and 
 ![image](https://github.com/user-attachments/assets/406aa062-d7eb-40fb-a9d2-ae3f95354295)
 
 ## DOM Level 2 Event flow
-DOM level 2 events specify that event flow has three phases:
+**DOM level 2 events specify that event flow has three phases:**
 * First, event capturing occurs, which provides the opportunity to intercept the event.
 * Then, the actual target receives the event.
 * Finally, event bubbling occurs, which allows a final response to the event.
@@ -293,7 +293,7 @@ document.addEventListener('unload',() => {
 
 
 ## **Introduction to JavaScript mouse events**
-Mouse events fire when you use the mouse to interact with the elements on the page. DOM Level 3 events define nine mouse events.
+**Mouse events fire when you use the mouse to interact with the elements on the page. DOM Level 3 events define nine mouse events.**
 
 ### mousedown, mouseup, and click events
 When you click an element, there are no less than three mouse events fire in the following sequence:
@@ -337,4 +337,37 @@ When you click an element, you may press one or more modifier keys: Shift, Ctrl,
 **Note the Meta key is the Windows key on Windows keyboards and the Command key on the Apple keyboard.**
 
 ### Getting Screen Coordinates
+The screenX and screenY properties of the event passed to the mouse event handler return the screen coordinates of the location of the mouse in relation to the entire screen.
+![image](https://github.com/user-attachments/assets/a9a3b4b3-9168-40cc-a15c-0dff797c14a2)
+
+On the other hand, the clientX and clientY properties provide the horizontal and vertical coordinates within the application’s client area at which the mouse event occurred:
+![image](https://github.com/user-attachments/assets/b9497dfc-de9b-4c24-842f-11dac48abcfb)
+`<!DOCTYPE html>
+<html>
+<head>
+    <title>JS Mouse Location Demo</title>
+    <style>
+        #track {
+            background-color: goldenrod;
+            height: 200px;
+            width: 400px;
+        }
+    </style>
+</head>
+<body>
+    <p>Move your mouse to see its location.</p>
+    <div id="track"></div>
+    <p id="log"></p>
+
+    <script>
+        let track = document.querySelector('#track');
+        track.addEventListener('mousemove', (e) => {
+            let log = document.querySelector('#log');
+            log.innerText = `
+            Screen X/Y: (${e.screenX}, ${e.screenY})
+            Client X/Y: (${e.clientX}, ${e.clientY})`
+        });
+    </script>
+</body>
+</html>`
 

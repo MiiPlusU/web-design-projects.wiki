@@ -462,7 +462,7 @@ The way that we handle the too-many-event-handlers problem is called the event d
 
 **The event delegation refers to the technique of using event bubbling to handle events at a higher level in the DOM than the element on which the event originated**
 
-## JavaScript event delegation benefits
+### JavaScript event delegation benefits
 When it is possible, you can have a single event handler on the document that will handle all the events of a particular type. By doing this, you gain the following benefits:
 
 * Less memory usage, better performance.

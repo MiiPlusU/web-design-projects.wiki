@@ -584,7 +584,7 @@ ex:
 </body>
 </html>`
 
-## Why using custom events
+### Why using custom events
 **The custom events allow you to decouple the code that you want to execute after another piece of code completes. For example, you can separate the event listeners in a separate script. In addition, you can have multiple event listeners to the same custom event.**
 
 its like creating events using functions and triggering them using functions and relating them

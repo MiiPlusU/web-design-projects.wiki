@@ -518,3 +518,73 @@ basically user driven events are trusted, code driven events are not trusted, ke
     clientY: 150
 });`
 **Use event.isTrusted to examine whether the event is generated from code or user actions.**
+
+## Introduction to JavaScript custom events
+To create a custom event, you use the CustomEvent() constructor:
+`let event = new CustomEvent(eventType, options);`
+
+**The CustomEvent() has two parameters:**
+
+**The eventType is a string that represents the name of the event.**
+**The options is an object has the detail property that contains any custom information about the event.**
+
+The following example shows how to create a new custom event called highlight:
+`let event = new CustomEvent('highlight', {
+    detail: {backgroundColor: 'yellow'}
+});
+`
+
+### Dispatching JavaScript custom events
+domElement.dispatchEvent(event);
+
+ex:
+`<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Custom Event</title>
+</head>
+<body>
+    <div class="note">JS Custom Event</div>
+    <script>
+        function highlight(elem) {
+            const bgColor = 'yellow';
+            elem.style.backgroundColor = bgColor;
+
+            // create the event
+            let event = new CustomEvent('highlight', {
+                detail: {
+                    backgroundColor: bgColor
+                }
+            });
+            // dispatch the event
+            elem.dispatchEvent(event);
+        }
+
+        // Select the div element
+        let div = document.querySelector('.note');
+
+        // Add border style
+        function addBorder(elem) {
+            elem.style.border = "solid 1px red";
+        }
+
+        // Listen to the highlight event
+        div.addEventListener('highlight', function (e) {
+            addBorder(this);
+
+            // examine the background
+            console.log(e.detail);
+        });
+
+        // highlight div element
+        highlight(div);
+    </script>
+</body>
+</html>`
+
+## Why using custom events
+**The custom events allow you to decouple the code that you want to execute after another piece of code completes. For example, you can separate the event listeners in a separate script. In addition, you can have multiple event listeners to the same custom event.**
+
+its like creating events using functions and triggering them using functions and relating them

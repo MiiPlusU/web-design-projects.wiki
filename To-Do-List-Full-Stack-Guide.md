@@ -47,18 +47,18 @@ In settings.py, add todo app
     `'todo',`
 `]`
 
-define your db model
-from django.db import models
+`define your db model`
+`from django.db import models`
 
-# Create your models here.
+`Create your models here.`
 
-# class Todo(models.Model):
-#     title = models.CharField(max_length=120)
-#     description = models.TextField()
-#     completed = models.BooleanField(default=False)
+`class Todo(models.Model):`
+    `title = models.CharField(max_length=120)`
+    `description = models.TextField()`
+    `completed = models.BooleanField(default=False)`
 
-#     def _str_(self):
-#         return self.title
+    `def _str_(self):`
+        `return self.title`
 
 Generate migration files based on your new model
 `python manage.py makemigrations todo`

@@ -174,3 +174,4 @@ Play around with it, you can also perform DELETE and UPDATE operations on specif
 Dependencies:
 python3
 pip
+"react-scripts": "5.0.1"

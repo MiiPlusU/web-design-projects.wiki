@@ -33,9 +33,9 @@ start your server #runs on localhost://8000
 'python manage.py runserver'
 ctr c to cancel
 
-# Register App
+## Register App
 In settings.py, add todo app
-# Application definition
+## Application definition
 
 `INSTALLED_APPS = [`
     `'django.contrib.admin',`
@@ -89,7 +89,7 @@ Navigate to http://localhost:8000/admin in your web browser. And log in with the
 You can create, edit, and, delete Todo items using this interface:
 ![image](https://github.com/user-attachments/assets/890f5b84-bdf8-41db-80c0-6095e3318ff6)
 
-# Setting up the APIs
+## Setting up the APIs
 create an API using the Django REST framework.
 `pip install djangorestframework`
 **Django REST Framework (DRF) is a powerful toolkit for building Web APIs in Django. It simplifies the creation of RESTful APIs, which allow communication between a client (like a web frontend, mobile app, or other system) and the backend.**
@@ -150,7 +150,7 @@ from rest_framework import viewsets
 from .serializers import TodoSerializer
 from .models import Todo
 
-# Create your views here.
+## Create your views here.
 class TodoView(viewsets.ModelViewSet):
     serializer_class = TodoSerializer
     queryset = Todo.objects.all()`

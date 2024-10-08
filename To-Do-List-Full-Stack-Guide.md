@@ -201,8 +201,11 @@ ReactDOM.render(
 reportWebVitals();`
 
 open App.js
+add component code and ui code
 this is where component code lives and some ui stuff
 
+create a components folder in src dir
+`mkdir src/components`
 
 
 Dependencies:

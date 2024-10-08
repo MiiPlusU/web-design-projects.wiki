@@ -177,7 +177,8 @@ Play around with it, you can also perform DELETE and UPDATE operations on specif
 `cd frontend`
 `npm start` : starts the app on **http://localhost:3000**
 
-`npm install bootstrap@4.6.0 reactstrap@8.9.0 --legacy-peer-deps`: installs bootstrap and reactstrap to provide user interface tools.
+`npm install bootstrap@4.6.0 reactstrap@8.9.0 --legacy-peer-deps`
+installs bootstrap and reactstrap to provide user interface tools.
 
 Open index.js in your code editor and add bootstrap.min.css:
 `import React from 'react';

@@ -207,6 +207,46 @@ this is where component code lives and some ui stuff
 create a components folder in src dir
 `mkdir src/components`
 
+create a Modal.js file 
+**This code creates a CustomModal class and it nests the Modal component that is derived from the reactstrap library.**
+
+**This code also defined three fields in the form:**
+
+**title**
+**description**
+**completed**
+**These are the same fields that we defined as properties on the Todo model in the backend.**
+
+**The CustomModal receives activeItem, toggle, and onSave as props:**
+
+**activeItem represents the Todo item to be edited.**
+**toggle is a function used to control the Modal’s state (i.e., open or close the modal).**
+**onSave is a function that is called to save the edited values of the Todo item.**
+
+Next, you will import the CustomModal component into the App.js file.
+
+Revisit the src/App.js file with your code editor and replace the entire contents with code
+
+make react server now talk to django api server
+Revisit the first terminal window and ensure the server is running. If it is not running, use the following command:
+`python manage.py runserver` in the backend folder
+
+**To make requests to the API endpoints on the backend server, you will install a JavaScript library called axios.**
+`npm install axios@0.21.1` or `npm install axios` in the frontend folder
+
+then add "proxy": "http://localhost:8000" to package.json in the frontend folder
+**The proxy will help in tunneling API requests to http://localhost:8000 where the Django application will handle them. Without this proxy, you would need to specify full paths:**
+
+revisit app.js, import axios and use it in the code
+In this step, you will remove the hardcoded todoItems and use data from requests to the backend server. handleSubmit and handleDelete
+
+Open the App.js file and replace it with the final version
+
+
+**The refreshList() function is reusable that is called each time an API request is completed. It updates the Todo list to display the most recent list of added items.**
+
+**The handleSubmit() function takes care of both the create and update operations. If the item passed as the parameter doesn’t have an id, then it has probably not been created, so the function creates it.**
+
 
 Dependencies:
 python3
